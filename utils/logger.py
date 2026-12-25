@@ -22,11 +22,18 @@ LOG_LEVEL_PRIORITY = {
 }
 
 
-def log(message: str, level: str = LogLevel.INFO):
-    # Get the configured logging level or default to INFO if not set
-    configured_level = os.getenv("LOGGING_LEVEL", LogLevel.INFO)
-    show_detailed_logs = os.getenv("SHOW_DETAILED_LOGS", "False").lower() == "true"
+# A blank LOG_LEVEL, as in an unfilled .env line, counts as unset.
+configured_level = (os.getenv("LOG_LEVEL") or LogLevel.INFO).upper()
+show_detailed_logs = os.getenv("SHOW_DETAILED_LOGS", "False").lower() == "true"
 
+
+def configure(level: str, detailed: bool):
+    global configured_level, show_detailed_logs
+    configured_level = level
+    show_detailed_logs = detailed
+
+
+def log(message: str, level: str = LogLevel.INFO):
     # Only log messages with a sufficient level
     if LOG_LEVEL_PRIORITY.get(level, 0) >= LOG_LEVEL_PRIORITY.get(configured_level, 0):
         if show_detailed_logs:

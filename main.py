@@ -1,11 +1,12 @@
 from services import CommandParser, SessionManager, InputsCollector, PracticeModeManager
-from utils.logger import log, LogLevel
+from utils.logger import configure, log, LogLevel
 
 
 def main():
     try:
         # Parse CLI options
         cli_options = CommandParser.parse()
+        configure(cli_options["log_level"], cli_options["show_detailed_logs"])
 
         log("Welcome to 🦑 SquidLeet!", LogLevel.INFO)
 

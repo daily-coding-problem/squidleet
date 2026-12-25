@@ -1,4 +1,4 @@
-"""The README's practice mode commands run as written, without a LeetCode account."""
+"""The README's practice mode and log options work as written, without a LeetCode account."""
 
 import os
 import shlex
@@ -25,15 +25,18 @@ class PracticeModeCommands(unittest.TestCase):
             )
             stand_in.chmod(0o755)
 
-    def run_squidleet(self, command):
+    def run_squidleet(self, command, **variables):
         env = {
             "PATH": os.pathsep.join([str(self.work), os.defpath]),
             "HOME": str(self.work),
             # The response cache lives in the temp dir and would outlive the run.
             "TMPDIR": str(self.work),
-            # Set, though empty, so that a developer's .env cannot supply one.
+            # Set, though empty, so that a developer's .env cannot supply them.
             "LEETCODE_SESSION": "",
+            "LOG_LEVEL": "",
+            "SHOW_DETAILED_LOGS": "",
             "PYTHONIOENCODING": "utf-8",
+            **variables,
         }
         return subprocess.run(
             [sys.executable, str(REPLAY), *shlex.split(command)],
@@ -105,6 +108,58 @@ class PracticeModeCommands(unittest.TestCase):
             "--practice-mode custom --problems two-sum --leetcode-session example"
         )
         self.assertIn("cookie LEETCODE_SESSION=example\n", result.stderr)
+
+    # The README's Logs section: each option can be a variable or an argument.
+
+    TWO_SUM = "--practice-mode custom --problems two-sum"
+
+    def test_error_level_hides_ordinary_messages(self):
+        for arguments, variables in (
+            (" --log-level ERROR", {}),
+            ("", {"LOG_LEVEL": "ERROR"}),
+        ):
+            with self.subTest(arguments=arguments, variables=variables):
+                self.opened.unlink(missing_ok=True)
+                result = self.run_squidleet(self.TWO_SUM + arguments, **variables)
+                self.assertEqual(result.stdout, "")
+                self.assertEqual(self.opened.read_text(), "./solutions/two-sum.py\n")
+
+    def test_log_level_argument_beats_the_variable(self):
+        result = self.run_squidleet(
+            self.TWO_SUM + " --log-level INFO", LOG_LEVEL="ERROR"
+        )
+        self.assertIn("Problem Selected: Two Sum\n", result.stdout)
+
+    def test_debug_level_adds_debug_messages(self):
+        for arguments, variables in (
+            (" --log-level DEBUG", {}),
+            ("", {"LOG_LEVEL": "debug"}),
+        ):
+            with self.subTest(arguments=arguments, variables=variables):
+                result = self.run_squidleet(self.TWO_SUM + arguments, **variables)
+                self.assertRegex(result.stdout, "Cache (hit|miss) for ")
+
+    def test_unknown_log_level_variable_is_refused(self):
+        result = self.run_squidleet(self.TWO_SUM, LOG_LEVEL="LOUD")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(
+            "Invalid log level. Use one of: DEBUG, INFO, WARN, ERROR", result.stdout
+        )
+
+    def test_detailed_logs_show_time_and_level(self):
+        stamp = r"\[\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+\]"
+        for arguments, variables in (
+            (" --show-detailed-logs", {}),
+            ("", {"SHOW_DETAILED_LOGS": "True"}),
+        ):
+            with self.subTest(arguments=arguments, variables=variables):
+                result = self.run_squidleet(self.TWO_SUM + arguments, **variables)
+                self.assertRegex(
+                    result.stdout, stamp + r" \[WARN\] 🔓 Using unauthenticated session"
+                )
+                self.assertRegex(
+                    result.stdout, stamp + r" \[INFO\] ⏳ Timer started for problem"
+                )
 
 
 if __name__ == "__main__":
