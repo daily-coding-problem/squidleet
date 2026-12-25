@@ -1,4 +1,4 @@
-# 🦑 SquidLeet [![Format Check](https://github.com/daily-coding-problem/squidleet/actions/workflows/format-check.yml/badge.svg)](https://github.com/daily-coding-problem/squidleet/actions/workflows/format-check.yml)
+# 🦑 SquidLeet
 [![License: PolyForm Shield 1.0.0](https://img.shields.io/badge/License-PolyForm%20Shield%201.0.0-blue.svg)](https://polyformproject.org/licenses/shield/1.0.0/)
 
 ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -265,6 +265,20 @@ To run the container:
 ```bash
 docker-compose up
 ```
+
+## Testing
+
+The format check runs locally with Bellows instead of on GitHub. From a committed branch, run:
+
+```bash
+bellows verify --repository daily-coding-problem/squidleet --base origin/master --profile local
+```
+
+It checks the commits since `origin/master` inside the project's Flox environment: `black` 25.11.0 runs under uv's Python 3.9 over the repository and must report every file unchanged. The command needs Flox and Bellows installed.
+
+What the hosted check did that this does not: it ran `black --check .` on every push and pull request, on an Ubuntu runner, with whatever `black` version was current, and it showed its result beside each pull request. This check runs only when you run the command, on your own computer, and always uses `black` 25.11.0.
+
+The LeetCode API tests in `api/test_leetcode_api.py` need network access, so they are not part of this check.
 
 ## License
 
