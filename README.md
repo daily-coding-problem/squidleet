@@ -52,8 +52,11 @@ You can install `squidleet` using `pip`. It needs Python 3.10 or newer:
 git clone https://github.com/daily-coding-problem/squidleet.git
 cd squidleet
 python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+The `python3` commands below need the virtual environment active, so run `source .venv/bin/activate` again in each new terminal. In the fish shell, use `source .venv/bin/activate.fish` instead.
 
 ## Usage
 
