@@ -1,0 +1,12 @@
+# Local checks run by Bellows (https://github.com/cinderwood-labs/bellows). There are no hosted workflows.
+version: 1
+
+secrets:
+  mode: none
+
+profiles:
+  local:
+    executor: flox
+    checks:
+      format:
+        argv: [uvx, --managed-python, --python, "3.9", black@25.11.0, --check, .]
