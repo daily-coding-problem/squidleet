@@ -140,21 +140,10 @@ function items(output) {
   ];
 }
 
-const font = (family, file) =>
-  ["latin", "latin-ext"]
-    .map(
-      (subset) =>
-        `@font-face{font-family:${family};font-weight:100 900;src:url(node_modules/@fontsource-variable/${file}/files/${file}-${subset}-wght-normal.woff2);unicode-range:${
-          subset === "latin" ? "U+0000-00FF,U+2000-206F" : "U+0100-024F"
-        }}`,
-    )
-    .join("");
-
 // paper F7F5FF, ink 211B42, muted 615A7E, rule DDD7F4, violet 5145DD, orange F0A37E on ink.
 const css = `
-${font("Geist", "geist")}${font("GeistMono", "geist-mono")}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;height:800px;background:#F7F5FF;color:#211B42;font-family:Geist;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+body{width:1600px;height:800px;background:#F7F5FF;color:#211B42;font-family:'Geist Variable';overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
 .edge{position:absolute;left:0;top:0;bottom:0;width:16px;background:#5145DD}
 .box{position:absolute;inset:0;border:2px solid #DDD7F4;border-left:0}
 .left{position:absolute;left:56px;top:48px;width:392px;bottom:48px}
@@ -166,10 +155,10 @@ body{width:1600px;height:800px;background:#F7F5FF;color:#211B42;font-family:Geis
 .item{height:62px;display:flex;align-items:center;font-size:31px;font-weight:500;color:#615A7E;padding-left:20px;border-radius:12px;margin-left:-4px}
 .item.on{background:#5145DD;color:#fff;font-weight:600}
 .win{position:absolute;left:484px;top:40px;width:1076px;height:644px;border-radius:16px;overflow:hidden;border:2px solid #211B42;background:#211B42}
-.bar{height:60px;display:flex;align-items:center;padding:0 24px;font:500 22px GeistMono,monospace;border-bottom:2px solid #3B3366;color:#F7F5FF;white-space:pre}
+.bar{height:60px;display:flex;align-items:center;padding:0 24px;font:500 22px 'Geist Mono Variable',monospace;border-bottom:2px solid #3B3366;color:#F7F5FF;white-space:pre}
 .bar b{color:#A79FF8;font-weight:600}
 .body{position:absolute;left:0;right:0;top:60px;bottom:0;overflow:hidden}
-.mono{padding:22px 24px;font:400 21.8px/35px GeistMono,monospace;color:#EDEAFB;white-space:pre-wrap;overflow-wrap:anywhere}
+.mono{padding:22px 24px;font:400 21.8px/35px 'Geist Mono Variable',monospace;color:#EDEAFB;white-space:pre-wrap;overflow-wrap:anywhere}
 .hi{color:#A79FF8}.or{color:#F0A37E}
 .fade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#211B4200,#211B42)}
 .cap{position:absolute;left:484px;width:1076px;top:706px;text-align:center;font-size:31px;font-weight:500;letter-spacing:-.005em}
@@ -180,7 +169,10 @@ function page(menu, on, shown) {
   const item = menu[on];
   const lines = item.text.split("\n");
   const text = lines.slice(0, Math.ceil(lines.length * shown)).join("\n");
-  return `<!doctype html><meta charset=utf8><style>${css}</style><div class="box"></div><div class="edge"></div>
+  const fonts = ["geist", "geist-mono"]
+    .map((name) => `<link rel="stylesheet" href="node_modules/@fontsource-variable/${name}/index.css">`)
+    .join("");
+  return `<!doctype html><meta charset=utf8>${fonts}<style>${css}</style><div class="box"></div><div class="edge"></div>
 <div class="left"><div class="org"><img src="avatar.png">Daily Coding Problem</div><div class="name">SquidLeet</div><div class="sub">LeetCode practice in your terminal</div><div class="rule"></div>${menu
     .map((entry, i) => `<div class="item${i === on ? " on" : ""}">${entry.label}</div>`)
     .join("")}</div>
