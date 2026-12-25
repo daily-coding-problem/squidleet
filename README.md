@@ -94,11 +94,11 @@ Optional arguments:
 Welcome to 🦑 SquidLeet!
 🔐 Using authenticated session
 Selected 🎲 Random Problem Mode
-🎯 Problem Selected: Shortest Distance in a Plane
+🎯 Problem Selected: Add Two Numbers
 ✨ Difficulty: Medium
-🔗 URL: https://leetcode.com/problems/shortest-distance-in-a-plane
-🏷️ Tags: Database
-📈 Acceptance Rate: 61.29%
+🔗 URL: https://leetcode.com/problems/add-two-numbers
+🏷️ Tags: Linked List, Math, Recursion
+📈 Acceptance Rate: 49.85%
 ...
 ⏳ You have 45 min minutes to solve the problem. Good luck!
 ```
@@ -184,7 +184,7 @@ Selected 👔 Company Mode: Top Questions asked at Microsoft in the last 30 days
 ```
 
 ## Configurations
-Squidleet uses a `LEETCODE_SESSION` cookie for authentication. Setting the `LEETCODE_SESSION` environment variable is necessary for all operations, including fetching and submitting problems.
+The daily, random, study plan and custom modes fetch public problems without a LeetCode account. Company mode and submitting solutions need a `LEETCODE_SESSION` cookie, set as an environment variable or passed with `--leetcode-session`.
 
 ### `LEETCODE_SESSION` Cookie
 
@@ -235,7 +235,7 @@ docker build -t squidleet .
 
 ### Run the Docker Container
 
-Run the Docker container and mount the directory where your environment file (`.env`) is located:
+Run the Docker container with your environment file (`.env`). The file must exist, though the daily, random, study plan and custom modes need no `LEETCODE_SESSION` in it:
 ```bash
 docker run --rm -it --env-file .env squidleet
 ```
@@ -268,15 +268,17 @@ docker-compose up
 
 ## Testing
 
-The format check runs locally with Bellows instead of on GitHub. From a committed branch, run:
+The format check and the offline tests run locally with Bellows instead of on GitHub. From a committed branch, run:
 
 ```bash
 bellows verify --repository daily-coding-problem/squidleet --base origin/master --profile local
 ```
 
-It tests the whole proposed merge of the branch into `origin/master`, and `black` reads every file in it. Fetch `origin/master` first so it is current. Inside the project's Flox environment, `black` 25.11.0 runs under uv's Python 3.9 and must report every file unchanged. The command needs Flox and Bellows installed.
+It tests the whole proposed merge of the branch into `origin/master`, and `black` reads every file in it. The tests in `tests/` run the practice mode commands against recorded public LeetCode responses, with a stand-in for the editor. Fetch `origin/master` first so it is current. Inside the project's Flox environment, `black` 25.11.0 runs under uv's Python 3.9 and must report every file unchanged. The command needs Flox and Bellows installed.
 
-What the hosted check did that this does not: it ran on every push and pull request, on an Ubuntu runner, and it showed its result beside each pull request. This check runs only when you run the command, on your own computer.
+To run only the tests, install `requirements.txt` and run `python3 -m unittest discover -s tests`.
+
+What the hosted check did that this does not: it ran on every push and pull request, on an Ubuntu runner, and it showed its result beside each pull request. These checks run only when you run the command, on your own computer.
 
 The LeetCode API tests in `api/test_leetcode_api.py` need network access, so they are not part of this check.
 

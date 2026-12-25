@@ -15,10 +15,9 @@ class LeetCodeAPI:
         )
 
         leetcode_session = os.getenv("LEETCODE_SESSION")
-        if not leetcode_session:
-            raise ValueError("❌ Missing LEETCODE_SESSION environment variable.")
-
-        self.session.cookies.set("LEETCODE_SESSION", leetcode_session)
+        # Public problem data needs no login; company questions and submitting do.
+        if leetcode_session:
+            self.session.cookies.set("LEETCODE_SESSION", leetcode_session)
         self.url = "https://leetcode.com/graphql"
 
     def fetch_problems(

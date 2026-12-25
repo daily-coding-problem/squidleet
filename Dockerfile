@@ -15,4 +15,4 @@ COPY requirements.txt ./
 RUN pip install -r requirements.txt
 
 # Command to run your application
-CMD ["python", "main.py"]
+ENTRYPOINT ["python", "main.py"]
