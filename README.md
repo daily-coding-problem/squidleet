@@ -94,11 +94,11 @@ Optional arguments:
 Welcome to 🦑 SquidLeet!
 🔐 Using authenticated session
 Selected 🎲 Random Problem Mode
-🎯 Problem Selected: Shortest Distance in a Plane
+🎯 Problem Selected: Add Two Numbers
 ✨ Difficulty: Medium
-🔗 URL: https://leetcode.com/problems/shortest-distance-in-a-plane
-🏷️ Tags: Database
-📈 Acceptance Rate: 61.29%
+🔗 URL: https://leetcode.com/problems/add-two-numbers
+🏷️ Tags: Linked List, Math, Recursion
+📈 Acceptance Rate: 49.85%
 ...
 ⏳ You have 45 min minutes to solve the problem. Good luck!
 ```
