@@ -21,7 +21,7 @@ const MODES = {
 
 function installRequirements() {
   const venv = path.join(scratch, "venv");
-  execFileSync("uv", ["venv", "--managed-python", "--python", "3.9", venv]);
+  execFileSync("uv", ["venv", "--managed-python", "--python", "3.14", venv]);
   const python = path.join(venv, "bin/python");
   execFileSync("uv", [
     "pip", "install", "--python", python,

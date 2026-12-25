@@ -46,7 +46,7 @@ Additionally, Squidleet provides an interactive CLI experience with options for 
 
 ## Installation and Configuration
 
-You can install `squidleet` using `pip`:
+You can install `squidleet` using `pip`. It needs Python 3.10 or newer:
 
 ```bash
 git clone https://github.com/daily-coding-problem/squidleet.git
@@ -283,9 +283,11 @@ The format check and the offline tests run locally with Bellows instead of on Gi
 bellows verify --repository daily-coding-problem/squidleet --base origin/master --profile local
 ```
 
-It tests the whole proposed merge of the branch into `origin/master`, and `black` reads every file in it. The tests in `tests/` run the practice mode commands against recorded public LeetCode responses, with a stand-in for the editor. Fetch `origin/master` first so it is current. Inside the project's Flox environment, `black` 25.11.0 runs under uv's Python 3.9 and must report every file unchanged. The command needs Flox and Bellows installed.
+It tests the whole proposed merge of the branch into `origin/master`, and `black` reads every file in it. The tests in `tests/` run the practice mode commands against recorded public LeetCode responses, with a stand-in for the editor. Fetch `origin/master` first so it is current. Inside the project's Flox environment, `black` 26.10.1 runs under uv's Python 3.14 and must report every file unchanged. The command needs Flox and Bellows installed.
 
 To run only the tests, install `requirements.txt` and run `python3 -m unittest discover -s tests`.
+
+`requirements.txt` holds only what the program needs to run. To run `black` on every commit, install [pre-commit](https://pre-commit.com) separately, then run `pre-commit install`.
 
 What the hosted check did that this does not: it ran on every push and pull request, on an Ubuntu runner, and it showed its result beside each pull request. These checks run only when you run the command, on your own computer.
 
