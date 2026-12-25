@@ -1,5 +1,7 @@
 import argparse
 
+from utils import logger
+
 
 def parse():
     parser = argparse.ArgumentParser(description="🦑 SquidLeet CLI Tool")
@@ -61,14 +63,14 @@ def parse():
         "--log-level",
         type=str,
         choices=["DEBUG", "INFO", "WARN", "ERROR"],
-        help="Log level",
-        default="INFO",
+        help="Least severe messages to print; the problem itself is INFO. Default: LOG_LEVEL, or INFO",
+        default=logger.configured_level,
     )
     parser.add_argument(
         "--show-detailed-logs",
         action="store_true",
-        help="Show timestamp and log level in logs",
-        default=False,
+        help="Show timestamp and log level in logs. Default: SHOW_DETAILED_LOGS, or off",
+        default=logger.show_detailed_logs,
     )
 
     return vars(parser.parse_args())
