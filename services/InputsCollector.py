@@ -75,7 +75,7 @@ def validate_practice_mode(practice_mode):
 
 def validate_company_mode(inputs):
     if inputs["practice_mode"] == "company":
-        if os.environ.get("LEETCODE_SESSION") is None:
+        if not os.environ.get("LEETCODE_SESSION"):
             raise ValueError("Company mode requires an authenticated session.")
 
         company_name = inputs.get("company_name")

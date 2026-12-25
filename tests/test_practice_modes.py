@@ -67,6 +67,14 @@ class PracticeModeCommands(unittest.TestCase):
             "add-two-numbers",
         )
 
+    def test_random_skips_problems_without_the_language(self):
+        self.assert_solving(
+            "--practice-mode random --difficulty easy",
+            "Two Sum",
+            "Easy",
+            "two-sum",
+        )
+
     def test_study_plan(self):
         self.assert_solving(
             "--practice-mode study-plan --plan-name top-interview-150",
@@ -87,6 +95,10 @@ class PracticeModeCommands(unittest.TestCase):
         self.assert_solving(
             "--practice-mode custom --problems two-sum", "Two Sum", "Easy", "two-sum"
         )
+
+    def test_company_mode_refuses_a_blank_session(self):
+        result = self.run_squidleet("--practice-mode company --company-name amazon")
+        self.assertIn("Company mode requires an authenticated session.", result.stdout)
 
     def test_session_argument_reaches_leetcode(self):
         result = self.run_squidleet(

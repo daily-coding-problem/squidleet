@@ -6,14 +6,17 @@ from utils.logger import log, LogLevel
 from handlers.SolutionHandler import SolutionHandler
 
 
+def find_starter_code(code_snippets, language):
+    # LeetCode sends None for a paid problem when there is no Premium session.
+    for item in code_snippets or []:
+        if item.get("lang").lower() == language.lower():
+            return item.get("code")
+    return ""
+
+
 def create_and_solve_handler(problem_slug, code_snippets, difficulty_label, args):
     # Determine the starter code based on the chosen language
-
-    code = ""
-    for item in code_snippets:
-        if item.get("lang").lower() == args["language"].lower():
-            code = item.get("code")
-            break
+    code = find_starter_code(code_snippets, args["language"])
 
     if not code:
         log(

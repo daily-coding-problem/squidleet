@@ -235,7 +235,7 @@ docker build -t squidleet .
 
 ### Run the Docker Container
 
-Run the Docker container and mount the directory where your environment file (`.env`) is located:
+Run the Docker container with your environment file (`.env`). The file must exist, though the daily, random, study plan and custom modes need no `LEETCODE_SESSION` in it:
 ```bash
 docker run --rm -it --env-file .env squidleet
 ```
