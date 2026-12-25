@@ -21,6 +21,8 @@ def get_random_problem(
     :return: A random problem dictionary or None if no problems are found.
     """
     problems = cached_api.fetch_problems(limit=1000, difficulties=difficulties)
+    # Without a Premium session, paid problems come with no starter code.
+    problems = [problem for problem in problems if problem.get("codeSnippets")]
 
     if not problems:
         return None

@@ -10,3 +10,5 @@ profiles:
     checks:
       format:
         argv: [uvx, --managed-python, --python, "3.9", black@25.11.0, --check, .]
+      tests:
+        argv: [uv, run, --no-project, --managed-python, --python, "3.9", --with-requirements, requirements.txt, python, -m, unittest, discover, -s, tests]

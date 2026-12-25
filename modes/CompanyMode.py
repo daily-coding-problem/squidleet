@@ -11,8 +11,6 @@ from modes.PracticeMode import (
 )
 from utils.logger import log, LogLevel
 
-company_names = api.get_company_names()
-
 
 def get_company(company_name: str) -> Optional[Dict[str, Any]]:
     """
@@ -20,7 +18,7 @@ def get_company(company_name: str) -> Optional[Dict[str, Any]]:
     :param company_name: The name of the company (e.g., "facebook").
     :return: Company dictionary or None if not found.
     """
-    for company in company_names:
+    for company in api.get_company_names():
         if company["name"].lower() == company_name.lower():
             return company
     return None

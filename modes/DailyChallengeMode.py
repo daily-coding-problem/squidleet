@@ -24,7 +24,7 @@ class DailyChallengeMode(PracticeMode):
             open_in_browser(url, args["open_in_browser"])
             create_and_solve_handler(
                 daily_challenge["question"]["titleSlug"],
-                daily_challenge["codeSnippets"],
+                daily_challenge["question"]["codeSnippets"],
                 difficulty_label,
                 args,
             )

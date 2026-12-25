@@ -13,6 +13,7 @@ def parse():
     )
     parser.add_argument(
         "--difficulties",
+        "--difficulty",
         type=str,
         help="Comma-separated difficulty levels (easy, medium, hard)",
         default="easy,medium,hard",
@@ -42,8 +43,7 @@ def parse():
     parser.add_argument(
         "--duration",
         type=str,
-        help="Duration for company mode (e.g., 'thirty-days', 'three-months', 'six-months', 'more-than-six-months', 'all')",
-        default="all",
+        help="Duration for company mode (e.g., 'thirty-days', 'three-months', 'six-months', 'more-than-six-months', 'all'). Default: all",
     )
     parser.add_argument(
         "--language", type=str, help="Programming language to use", default="python3"

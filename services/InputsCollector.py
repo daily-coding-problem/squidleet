@@ -22,9 +22,11 @@ def collect(cli_options):
 
     company_name = cli_options.get("company_name", "")
     tags = cli_options.get("tags", "")
-    duration = cli_options.get("duration", "all")
+    duration = cli_options.get("duration")
+    if practice_mode == "company" and not duration:
+        duration = "all"
     log_level = cli_options.get("log_level", "INFO")
-    plan_name = cli_options.get("study_plan", "top-interview-150")
+    plan_name = cli_options.get("plan_name", "top-interview-150")
     language = cli_options.get("language", "python")
     time_limit = cli_options.get("time_limit", 45)
     editor = cli_options.get("editor", "default")
@@ -66,7 +68,7 @@ def validate_practice_mode(practice_mode):
     if not practice_mode:
         raise ValueError("Practice mode is required.")
 
-    valid_modes = ["company", "random", "custom", "study-plan"]
+    valid_modes = ["company", "random", "custom", "study-plan", "daily"]
     if practice_mode not in valid_modes:
         raise ValueError(f"Invalid practice mode. Use one of: {', '.join(valid_modes)}")
 
