@@ -56,7 +56,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The `python3` commands below need the virtual environment active, so run `source .venv/bin/activate` again in each new terminal. In the fish shell, use `source .venv/bin/activate.fish` instead.
+The `python3` commands below need the virtual environment active. In each new terminal, go back to the `squidleet` folder and run `source .venv/bin/activate` again. In the fish shell, use `source .venv/bin/activate.fish` instead.
 
 ## Usage
 
