@@ -10,12 +10,12 @@
 </p>
 
 <p>
-  <a href="main.py"><img src="https://img.shields.io/badge/Python-code-DDD7F4?style=flat-square&labelColor=211B42&logo=python&logoColor=DDD7F4" alt="Written in Python"></a>
-  <a href="api"><img src="https://img.shields.io/badge/GraphQL-LeetCode%20data-DDD7F4?style=flat-square&labelColor=211B42&logo=graphql&logoColor=DDD7F4" alt="Reads LeetCode over GraphQL"></a>
-  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-run-DDD7F4?style=flat-square&labelColor=211B42&logo=docker&logoColor=DDD7F4" alt="Runs in Docker"></a>
-  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-DDD7F4?style=flat-square&labelColor=211B42" alt="Developed and checked with Flox"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Black-format-DDD7F4?style=flat-square&labelColor=211B42" alt="Formatted with Black"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-DDD7F4?style=flat-square&labelColor=211B42" alt="PolyForm Shield 1.0.0 license"></a>
+  <a href="main.py"><img src="https://img.shields.io/badge/Python-code-FFCDB8?style=flat-square&labelColor=17121F&logo=python&logoColor=FFCDB8" alt="Written in Python"></a>
+  <a href="api"><img src="https://img.shields.io/badge/GraphQL-LeetCode%20data-FFCDB8?style=flat-square&labelColor=17121F&logo=graphql&logoColor=FFCDB8" alt="Reads LeetCode over GraphQL"></a>
+  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-run-FFCDB8?style=flat-square&labelColor=17121F&logo=docker&logoColor=FFCDB8" alt="Runs in Docker"></a>
+  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-FFCDB8?style=flat-square&labelColor=17121F" alt="Developed and checked with Flox"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Black-format-FFCDB8?style=flat-square&labelColor=17121F" alt="Formatted with Black"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-FFCDB8?style=flat-square&labelColor=17121F" alt="PolyForm Shield 1.0.0 license"></a>
 </p>
 
 Squidleet is a command-line LeetCode practice game that allows you to solve LeetCode problems in your terminal. It uses the LeetCode API to fetch problems and submit solutions. You can practice solving problems in your terminal without having to switch between the browser and the terminal.
